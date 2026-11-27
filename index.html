@@ -147,6 +147,42 @@ h1 .g{color:var(--cyan)}
 .lsx:hover{border-color:var(--pink);color:var(--pink)}
 .card.flash{animation:flash 1.8s ease}
 @keyframes flash{0%,60%{border-color:var(--amber);box-shadow:0 0 50px rgba(255,207,74,.55)}}
+/* ---------- explore game ---------- */
+.gm{position:fixed;inset:0;z-index:95;background:#050814;display:none}
+.gm.on{display:block}
+.gm canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ghud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:12px 18px;font:700 13px var(--mono);letter-spacing:.1em;background:linear-gradient(#050814e0,transparent);pointer-events:none}
+.ghud>*{pointer-events:auto}
+.ghud .gl{display:flex;gap:18px;color:var(--amber);white-space:nowrap}
+.gbar{flex:1;height:8px;border:2px solid var(--line);position:relative;background:#0005;max-width:520px}
+.gbar i{position:absolute;top:-5px;width:8px;height:14px;background:var(--line);transform:translateX(-50%)}
+.gbar i.v{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.gbar b{position:absolute;top:-8px;width:10px;height:20px;background:var(--amber);transform:translateX(-50%);box-shadow:0 0 10px var(--amber)}
+.gintro{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);font:700 14px var(--mono);letter-spacing:.18em;color:var(--text);background:#050814d0;border:2px solid var(--cyan);padding:12px 20px;text-align:center;pointer-events:none;transition:opacity .8s}
+.gctl{position:absolute;left:0;right:0;bottom:16px;display:none;gap:10px;padding:0 16px}
+.gctl .sp{flex:1}
+.gctl button{width:64px;height:64px;font:700 22px var(--mono);background:#0c1430cc;border:2px solid var(--cyan);color:var(--cyan);border-radius:8px;touch-action:none}
+.gctl button:active{background:var(--cyan);color:#06101a}
+@media (pointer:coarse){.gctl{display:flex}.gintro{bottom:24%}}
+.gpanel{position:absolute;inset:0;background:rgba(4,6,16,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.gpanel.on{display:flex;animation:lsin .25s ease}
+.gpin{position:relative;width:min(900px,100%);max-height:90vh;overflow:auto;background:#0b1226;border:2px solid var(--cyan);padding:26px;box-shadow:0 0 60px rgba(62,230,193,.2)}
+.gpin h3{font:700 clamp(20px,3vw,30px) var(--mono);margin:4px 0 10px}
+.gpin p{color:#c9d2f3;margin-bottom:12px;font-size:14.5px}
+.gpin .cimg{margin:-26px -26px 16px}
+.gpin .co{font:11.5px var(--mono);letter-spacing:.15em;color:var(--amber)}
+.gpin .vids{margin:12px 0}
+.gpin .vids.one{max-width:380px}
+.gpin .gal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gpin .gx{position:absolute;top:10px;right:10px;z-index:3;font:700 12px var(--mono);background:#050814e0;border:2px solid var(--line);color:var(--text);padding:6px 10px;cursor:pointer;letter-spacing:.1em}
+.gpin .gx:hover{border-color:var(--pink);color:var(--pink)}
+.gpin ul.bl{list-style:none;margin:10px 0 14px}
+.gpin ul.bl li{padding-left:20px;position:relative;margin-bottom:6px;font-size:14px;color:#cfd7f5}
+.gpin ul.bl li::before{content:"\25B8";color:var(--cyan);position:absolute;left:0}
+.gpin .row{border-top:1px solid var(--line);padding:10px 0}
+.gpin .row .when{font:12px var(--mono);color:var(--amber);letter-spacing:.12em}
+.gpin .row b{font-size:15px}
+.gpin .cgrid{justify-content:flex-start;margin-top:14px}
 /* ---------- media ---------- */
 .gallery{margin-top:26px}
 .gallery h4{font:700 13px var(--mono);letter-spacing:.2em;color:var(--amber);margin:0 0 12px}
@@ -321,6 +357,13 @@ footer{position:relative;z-index:2;text-align:center;font:12px var(--mono);color
     <div class="cgrid reveal" id="cgrid"></div>
   </section>
 </main>
+<div class="gm" id="gm">
+  <canvas id="gc"></canvas>
+  <div class="ghud"><div class="gl"><span id="gstage"></span><span id="gcoins"></span></div><div class="gbar" id="gbar"></div><button class="btn-s" id="glang">TR</button><button class="btn-s" id="gexit"></button></div>
+  <div class="gintro" id="gintro"></div>
+  <div class="gctl" id="gctl"><button data-k="l">◀</button><button data-k="r">▶</button><span class="sp"></span><button data-k="e">E</button><button data-k="j">⤒</button></div>
+  <div class="gpanel" id="gpanel"><div class="gpin" id="gpin"></div></div>
+</div>
 <div class="ls" id="ls"><button class="lsx" id="lsx">ESC ✕</button><h3 data-i="ls_title"></h3><div class="lshint" data-i="ls_hint"></div><div class="lsgrid" id="lsgrid"></div></div>
 <div class="lb" id="lb"><img id="lbimg" alt=""><div class="bar"><button id="lbp">◀</button><span id="lbc"></span><button id="lbn">▶</button><button id="lbx">✕</button></div></div>
 <footer>© 2026 Özgür Boruzancı · <span data-i="foot"></span></footer>
@@ -341,7 +384,7 @@ const CONTACT = {
 
 const T = {
  en:{
-  m_start:"START GAME", m_start_s:"SWINGING PIER · STEAM", m_levels:"LEVEL SELECT", m_levels_s:"PROJECTS", m_stats:"PLAYER STATS", m_stats_s:"ABOUT", m_journey:"CONTINUE", m_journey_s:"EXPERIENCE", m_cv:"LOAD CV", m_cv_s:"PDF", m_contact:"MULTIPLAYER", m_contact_s:"CONTACT", menuhint:"↑ ↓ SELECT · ENTER CONFIRM", ls_title:"SELECT LEVEL", ls_hint:"← ↑ ↓ → MOVE · ENTER PLAY · ESC BACK", g_shots:"SCREENSHOTS", g_trailers:"TRAILERS (OPEN ON STEAM)", g_hint:"click to enlarge", press:"▶ PRESS START", lead:"I build games end to end — gameplay, multiplayer, UI and the systems underneath. Unity, VR, PC and mobile; recently shipped my own co-op game on Steam.",
+  m_start:"START GAME", m_start_s:"EXPLORE", m_steam:"SWINGING PIER", m_steam_s:"STEAM", gm_about:"ABOUT ME", gm_exp:"JOURNEY", gm_code:"CODE LAB", gm_boss:"FINAL BOSS", gm_end:"FINISH LINE", gm_open:"E · ENTER", gm_hint:"← → MOVE · SPACE JUMP · E OPEN · ESC EXIT", gm_exit:"EXIT ✕", gm_stage:"STAGE", gm_skills:"SKILLS", gm_close:"CLOSE ✕", gm_done:"GAME COMPLETE!", gm_done_s:"You visited every stage. Let's build something together.", gm_cs:"CODE SAMPLES", m_levels:"LEVEL SELECT", m_levels_s:"PROJECTS", m_stats:"PLAYER STATS", m_stats_s:"ABOUT", m_journey:"CONTINUE", m_journey_s:"EXPERIENCE", m_cv:"LOAD CV", m_cv_s:"PDF", m_contact:"MULTIPLAYER", m_contact_s:"CONTACT", menuhint:"↑ ↓ SELECT · ENTER CONFIRM", ls_title:"SELECT LEVEL", ls_hint:"← ↑ ↓ → MOVE · ENTER PLAY · ESC BACK", g_shots:"SCREENSHOTS", g_trailers:"TRAILERS (OPEN ON STEAM)", g_hint:"click to enlarge", press:"▶ PRESS START", lead:"I build games end to end — gameplay, multiplayer, UI and the systems underneath. Unity, VR, PC and mobile; recently shipped my own co-op game on Steam.",
   cta1:"▶ PLAY: LATEST GAME", cta2:"VIEW PROJECTS", cta3:"DOWNLOAD CV",
   st1:"STUDIOS / TEAMS", st2:"LANGUAGES IN-GAME", st3:"PLAYER CO-OP", st4:"SOLO STEAM RELEASE",
   roles:["Unity Game Developer","Multiplayer & Networking","VR / Simulation Developer","Game & Software Developer"],
@@ -395,7 +438,7 @@ const T = {
   lbl:{email:"EMAIL",github:"GITHUB",linkedin:"LINKEDIN",steam:"STEAM",youtube:"YOUTUBE",discord:"DISCORD"}
  },
  tr:{
-  m_start:"OYUNU BAŞLAT", m_start_s:"SWINGING PIER · STEAM", m_levels:"BÖLÜM SEÇ", m_levels_s:"PROJELER", m_stats:"OYUNCU DURUMU", m_stats_s:"HAKKIMDA", m_journey:"DEVAM ET", m_journey_s:"DENEYİM", m_cv:"CV YÜKLE", m_cv_s:"PDF", m_contact:"ÇOK OYUNCULU", m_contact_s:"İLETİŞİM", menuhint:"↑ ↓ SEÇ · ENTER ONAYLA", ls_title:"BÖLÜM SEÇ", ls_hint:"← ↑ ↓ → GEZİN · ENTER OYNA · ESC GERİ", g_shots:"EKRAN GÖRÜNTÜLERİ", g_trailers:"FRAGMANLAR (STEAM'DE AÇILIR)", g_hint:"büyütmek için tıkla", press:"▶ BAŞLAMAK İÇİN BAS", lead:"Oyunları uçtan uca geliştiriyorum — oynanış, çok oyunculu altyapı, arayüz ve altındaki sistemler. Unity ile VR, PC ve mobil; yakın zamanda kendi co-op oyunumu Steam'de yayınladım.",
+  m_start:"OYUNU BAŞLAT", m_start_s:"KEŞFET", m_steam:"SWINGING PIER", m_steam_s:"STEAM", gm_about:"HAKKIMDA", gm_exp:"YOLCULUK", gm_code:"KOD LABORATUVARI", gm_boss:"FİNAL BOSS", gm_end:"BİTİŞ ÇİZGİSİ", gm_open:"E · GİR", gm_hint:"← → YÜRÜ · BOŞLUK ZIPLA · E AÇ · ESC ÇIK", gm_exit:"ÇIKIŞ ✕", gm_stage:"BÖLÜM", gm_skills:"YETENEK", gm_close:"KAPAT ✕", gm_done:"OYUN TAMAMLANDI!", gm_done_s:"Tüm bölümleri gezdin. Birlikte bir şeyler yapalım.", gm_cs:"KOD ÖRNEKLERİ", m_levels:"BÖLÜM SEÇ", m_levels_s:"PROJELER", m_stats:"OYUNCU DURUMU", m_stats_s:"HAKKIMDA", m_journey:"DEVAM ET", m_journey_s:"DENEYİM", m_cv:"CV YÜKLE", m_cv_s:"PDF", m_contact:"ÇOK OYUNCULU", m_contact_s:"İLETİŞİM", menuhint:"↑ ↓ SEÇ · ENTER ONAYLA", ls_title:"BÖLÜM SEÇ", ls_hint:"← ↑ ↓ → GEZİN · ENTER OYNA · ESC GERİ", g_shots:"EKRAN GÖRÜNTÜLERİ", g_trailers:"FRAGMANLAR (STEAM'DE AÇILIR)", g_hint:"büyütmek için tıkla", press:"▶ BAŞLAMAK İÇİN BAS", lead:"Oyunları uçtan uca geliştiriyorum — oynanış, çok oyunculu altyapı, arayüz ve altındaki sistemler. Unity ile VR, PC ve mobil; yakın zamanda kendi co-op oyunumu Steam'de yayınladım.",
   cta1:"▶ SON OYUNU OYNA", cta2:"PROJELERİ GÖR", cta3:"CV İNDİR",
   st1:"STÜDYO / EKİP", st2:"OYUN DİLİ", st3:"OYUNCU CO-OP", st4:"SOLO STEAM ÇIKIŞI",
   roles:["Unity Oyun Geliştirici","Çok Oyunculu & Ağ Programlama","VR / Simülasyon Geliştirici","Oyun & Yazılım Geliştirici"],
@@ -521,13 +564,13 @@ function render(){
     `<div class="panel reveal"><div class="tag" style="margin-bottom:6px">${w}</div><h3 style="font-family:var(--mono);font-size:16px">${h}</h3><p style="margin-top:6px;font-size:14px">${d}</p></div>`).join("");
   $("#cgrid").innerHTML = Object.keys(CONTACT).map(k =>
     `<a class="btn ${k==="steam"||k==="discord"?"alt":""}" href="${k==="email"?"mailto:"+CONTACT[k]:CONTACT[k]}" target="_blank" rel="noopener">${t.lbl[k]}${k==="email"?" · "+CONTACT[k]:""}</a>`).join("");
-  const items = [["m_start","m_start_s",STEAM_SP,true],["m_levels","m_levels_s","#levels"],["m_stats","m_stats_s","#about"],["m_journey","m_journey_s","#exp"]];
+  const items = [["m_start","m_start_s","#play"],["m_levels","m_levels_s","#levels"],["m_stats","m_stats_s","#about"],["m_journey","m_journey_s","#exp"],["m_steam","m_steam_s",STEAM_SP,true]];
   if (CV_LINKS[lang]) items.push(["m_cv","m_cv_s",CV_LINKS[lang],true]);
   items.push(["m_contact","m_contact_s","#contact"]);
   $("#menu").innerHTML = items.map(([a,b,h,ext],i) => `<li><a class="mi ${i===menuSel?"sel":""}" href="${h}" ${ext?'target="_blank" rel="noopener"':''} data-mi="${i}"><span class="cur">▶</span>${t[a]}<small>${t[b]}</small></a></li>`).join("");
   $("#lsgrid").innerHTML = t.proj.map((p,i) => { const m = MEDIA[i] || {}; const bg = m.img || (m.vids && m.vids[0][0]) || "";
     return `<button class="lt ${i===lsSel?"sel":""}" data-p="${i}"><div class="bgi" style="${bg?`background-image:url('${bg}')`:"background:linear-gradient(135deg,#16244d,#0b1230)"}"></div><div class="tx"><div class="n">LV ${String(i+1).padStart(2,"0")}</div><b>${p.t}</b><small>${p.c}</small></div></button>`; }).join("");
-  observe(); startTyping();
+  observe(); startTyping(); gameTexts();
 }
 
 /* ---------- reveal + nav + progress ---------- */
@@ -601,7 +644,7 @@ document.addEventListener("mousemove", e => {
 document.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(".card"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
 // keyboard: arrows / PageUp / PageDown jump between levels
 addEventListener("keydown", e => {
-  if (!["ArrowDown","ArrowUp"].includes(e.key) || e.target.tagName === "BUTTON") return;
+  if (G.on || !["ArrowDown","ArrowUp"].includes(e.key) || e.target.tagName === "BUTTON") return;
   const cur = secs.findIndex(s => { const r = s.getBoundingClientRect(); return r.top > -innerHeight/2 && r.top <= innerHeight/2; });
   const n = Math.max(0, Math.min(secs.length-1, cur + (e.key === "ArrowDown" ? 1 : -1)));
   if (e.key === "ArrowDown" && cur === n) return;
@@ -690,7 +733,7 @@ function drawBubbles(){
 let last = 0;
 function frame(t){
   requestAnimationFrame(frame);
-  if (document.hidden) return;
+  if (document.hidden || G.on) return;
   if (!fx && t - last < 100) return; last = t;
   scrollY0 = scrollY; mx += (tmx - mx)*.05; my += (tmy - my)*.05;
   const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#050814"); g.addColorStop(.6,"#0b1230"); g.addColorStop(1,"#1a1840");
@@ -718,7 +761,7 @@ function blip(f=660,d=.06){
     o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d); }catch(_){}
 }
 const lsOpen = () => $("#ls").classList.contains("on");
-const menuMode = () => scrollY < innerHeight*.6 && !lsOpen() && !$("#lb").classList.contains("on");
+const menuMode = () => !G.on && scrollY < innerHeight*.6 && !lsOpen() && !$("#lb").classList.contains("on");
 function setMenu(i){ const els = $$(".mi"); menuSel = (i+els.length)%els.length; els.forEach((e,k)=>e.classList.toggle("sel",k===menuSel)); blip(520+menuSel*40); }
 function setLs(i){ const els = $$(".lt"); lsSel = (i+els.length)%els.length; els.forEach((e,k)=>e.classList.toggle("sel",k===lsSel)); blip(700+lsSel*25); els[lsSel].scrollIntoView({block:"nearest"}); }
 function openLs(){ $("#ls").classList.add("on"); blip(880,.12); }
@@ -733,7 +776,8 @@ function playLevel(i){
 document.addEventListener("click", e => {
   const m = e.target.closest(".mi");
   if (m){ menuSel = +m.dataset.mi; blip(880,.1);
-    if (m.getAttribute("href") === "#levels"){ e.preventDefault(); openLs(); } return; }
+    if (m.getAttribute("href") === "#levels"){ e.preventDefault(); openLs(); }
+    if (m.getAttribute("href") === "#play"){ e.preventDefault(); startGame(); } return; }
   const lt = e.target.closest(".lt"); if (lt){ playLevel(+lt.dataset.p); return; }
   if (e.target.id === "lsx" || e.target.id === "ls") closeLs();
 });
@@ -752,6 +796,222 @@ addEventListener("keydown", e => {
   else if (e.key === "ArrowUp"){ e.preventDefault(); e.stopImmediatePropagation(); setMenu(menuSel-1); }
   else if (e.key === "Enter" && e.target.tagName !== "BUTTON"){ e.preventDefault(); $$(".mi")[menuSel].click(); }
 }, true);
+
+/* ---------- EXPLORE GAME ---------- */
+const G = {on:false,x:300,h:0,vx:0,vy:0,face:1,cam:0,k:{},ground:false,walk:0,panel:false,visited:new Set(),coins:[],got:0,pops:[],st:[],plats:[],W:0,H:0,dpr:1,last:0,t:0,worldW:0,done:false,introOff:0,gnd:0,layers:[],stars:[]};
+const SKILLS = ["Unity","C#","Mirror","Photon Fusion","Riptide","SignalR","Go","C# / .NET","REST API","Observer","State Machine","Unity VR","NavMesh","Git","Steamworks","UI Toolkit","Networking","Gameplay","Animation","Optimization","Save System","Singleton"];
+const ACC = ["#3ee6c1","#ffcf4a","#ff5c8a","#5b8cff","#7dff8a","#c084fc"];
+const gc = $("#gc"), gx = gc.getContext("2d");
+function buildStations(){
+  const t = T[lang], L = [];
+  L.push({k:"about",title:t.gm_about,sub:"",c:ACC[0]});
+  L.push({k:"exp",title:t.gm_exp,sub:"",c:ACC[1]});
+  for (let i = 0; i < 6; i++){ const p = t.proj[i]; L.push({k:"proj",i,title:p.t,sub:p.c,c:ACC[(i+2)%6]}); }
+  L.push({k:"code",title:t.gm_code,sub:"GITHUB",c:ACC[4]});
+  L.push({k:"boss",title:"Swinging Pier Clean Simulator",sub:t.gm_boss,c:ACC[2]});
+  L.push({k:"end",title:t.gm_end,sub:"",c:ACC[0]});
+  L.forEach((s,n) => s.x = 800 + n*680);
+  G.st = L; G.worldW = L[L.length-1].x + 700;
+}
+function buildWorld(){
+  buildStations(); G.plats = []; G.coins = []; let c = 0;
+  for (let n = 0; n < G.st.length-1; n++){
+    const mx = G.st[n].x + 340;
+    G.plats.push({x:mx, w:170, h:120});
+    if (n % 2 === 0) G.plats.push({x:mx+150, w:120, h:230});
+    G.coins.push({x:mx-210,h:50,l:SKILLS[c++%SKILLS.length],on:true});
+    G.coins.push({x:mx,h:165,l:SKILLS[c++%SKILLS.length],on:true});
+    G.coins.push({x:mx+215,h:50,l:SKILLS[c++%SKILLS.length],on:true});
+    if (n % 2 === 0) G.coins.push({x:mx+150,h:275,l:SKILLS[c++%SKILLS.length],on:true});
+  }
+  const r = rnd(11); G.layers = [0,1,2].map(li => { const a = []; let x = 0; while (x < 3200){ const w = 60+r()*110, h = 90+r()*(110+li*70); a.push({x,w,h,s:r()*999}); x += w + 4 + r()*10; } return a; });
+  G.stars = Array.from({length:90},()=>({x:r()*1800,y:r(),s:1+r()*1.5,p:r()*6}));
+}
+function gameTexts(){
+  const t = T[lang]; if (!$("#gexit")) return;
+  $("#gexit").textContent = t.gm_exit; $("#glang").textContent = lang === "tr" ? "EN" : "TR";
+  if (G.st.length){ buildStations(); hud(); }
+}
+function hud(){
+  const t = T[lang];
+  $("#gstage").textContent = t.gm_stage + " " + G.visited.size + "/" + G.st.length;
+  $("#gcoins").textContent = "◆ " + G.got + "/" + G.coins.length + " " + t.gm_skills;
+  $("#gintro").textContent = t.gm_hint;
+}
+function barBuild(){ $("#gbar").innerHTML = G.st.map(s => `<i style="left:${(s.x/G.worldW*100).toFixed(2)}%"></i>`).join("") + `<b id="gmark"></b>`; }
+function gsize(){ G.dpr = Math.min(2, devicePixelRatio||1); G.W = innerWidth; G.H = innerHeight; gc.width = G.W*G.dpr; gc.height = G.H*G.dpr; gx.setTransform(G.dpr,0,0,G.dpr,0,0); G.gnd = Math.round(G.H*.80); }
+function startGame(){
+  if (!G.st.length || !G.coins.length) buildWorld();
+  G.on = true; G.x = 300; G.h = 0; G.vx = 0; G.vy = 0; G.cam = 0; G.visited = new Set(); G.got = 0; G.done = false; G.coins.forEach(c => c.on = true); G.pops = [];
+  gsize(); barBuild(); hud(); $("#gintro").style.opacity = 1; G.introOff = performance.now() + 9000;
+  $("#gm").classList.add("on"); document.body.style.overflow = "hidden"; blip(880,.15);
+  G.last = performance.now(); requestAnimationFrame(gloop);
+}
+function endGame(){ G.on = false; G.k = {}; closePanel(true); $("#gm").classList.remove("on"); document.body.style.overflow = ""; }
+function near(){ return G.st.find(s => Math.abs(G.x - s.x) < 120); }
+function esc(x){ return x; }
+function projHTML(i){
+  const t = T[lang], p = t.proj[i], m = MEDIA[i] || {};
+  return `${m.img?`<a class="cimg" href="${m.img}" data-lb="${m.gal}" data-i="0"><img src="${m.img}" alt=""></a>`:""}
+    <div class="co">${p.c}</div><h3>${p.t}</h3><p>${p.d}</p>
+    ${m.vids?`<div class="vids ${m.vids.length===1?"one":""}">${m.vids.map(vthumb).join("")}</div>`:""}
+    <div class="chips">${p.s.map(x=>`<span class="chip">${x}</span>`).join("")}</div>
+    <div class="links" style="margin-top:14px">${p.l.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${t[k]} ↗</a>`).join("")}</div>`;
+}
+function stationHTML(s){
+  const t = T[lang];
+  if (s.k === "about") return `<div class="co">${t.t_about}</div><h3>ÖZGÜR BORUZANCI</h3>${t.about.map(x=>`<p>${x}</p>`).join("")}<div class="charsheet" style="margin-top:12px"><dl>${t.cs.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>
+    <div class="chips" style="margin-top:14px">${t.skills.flatMap(x=>x[2]).map(x=>`<span class="chip">${x}</span>`).join("")}</div>`;
+  if (s.k === "exp") return `<div class="co">${t.t_exp}</div><h3>${t.gm_exp}</h3>${t.exp.map(([w,c,r,d])=>`<div class="row"><div class="when">${w}</div><b>${c}</b> <span style="color:var(--cyan);font-family:var(--mono)">· ${r}</span>${d?`<p style="margin:4px 0 0;font-size:13.5px">${d}</p>`:""}</div>`).join("")}
+    <div class="chips" style="margin-top:14px">${t.edu.map(([w,h,d])=>`<span class="chip">${w} ${h}${d?" — "+d:""}</span>`).join("")}</div>`;
+  if (s.k === "proj") return projHTML(s.i);
+  if (s.k === "code") return `<div class="co">GITHUB</div><h3>${t.gm_code}</h3>${t.proj.slice(6).map(p=>`<div class="row"><b>${p.t}</b><p style="margin:2px 0 4px;font-size:13.5px">${p.d}</p><div class="links">${p.l.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener">${t[k]} ↗</a>`).join("")}</div></div>`).join("")}`;
+  if (s.k === "boss") return `<a class="cimg" href="img/sp_1.jpg" data-lb="sp" data-i="0"><img src="img/sp_header.jpg" alt=""></a><div class="co">${t.b_badge} · ${t.b_sub}</div><h3>Swinging Pier Clean Simulator</h3><p>${t.b_desc}</p>
+    <ul class="bl">${t.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+    <div class="gal">${GAL.sp.map((src,i)=>thumb(src,"sp",i)).join("")}</div>
+    <div class="gal">${[1,2,3].map(i=>vthumb(["img/sp_movie"+i+".jpg",STEAM_SP])).join("")}</div>
+    <div class="links"><a class="btn" href="${STEAM_SP}" target="_blank" rel="noopener">${t.b_steam}</a> <a class="btn alt" href="https://store.steampowered.com/app/5249760" target="_blank" rel="noopener">${t.b_demo}</a></div>`;
+  return `<div class="go" style="font-size:clamp(34px,6vw,64px);text-align:center">${t.gm_done}</div><p style="text-align:center;margin-top:8px">${t.gm_done_s}</p>
+    <div class="cgrid">${Object.keys(CONTACT).map(k=>`<a class="btn ${k==="steam"||k==="discord"?"alt":""}" href="${k==="email"?"mailto:"+CONTACT[k]:CONTACT[k]}" target="_blank" rel="noopener">${t.lbl[k]}${k==="email"?" · "+CONTACT[k]:""}</a>`).join("")}</div>`;
+}
+function openStation(s){
+  G.panel = true; G.k = {}; G.visited.add(G.st.indexOf(s)); hud(); blip(990,.12);
+  $("#gpin").innerHTML = `<button class="gx" id="gpx">${T[lang].gm_close}</button>` + stationHTML(s);
+  $("#gpanel").classList.add("on"); $("#gpin").scrollTop = 0; $("#gintro").style.opacity = 0;
+}
+function closePanel(silent){
+  if (!$("#gpanel").classList.contains("on")) return;
+  $("#gpanel").classList.remove("on"); G.panel = false;
+  if (!silent && !G.done && G.visited.size === G.st.length){ G.done = true; toast("🏁", T[lang].ach6); }
+}
+$("#gexit").onclick = endGame;
+$("#glang").onclick = () => $("#lang").click();
+$("#gpanel").addEventListener("click", e => { if (e.target.id === "gpanel" || e.target.id === "gpx") closePanel(); });
+const KEYMAP = {ArrowLeft:"l",KeyA:"l",ArrowRight:"r",KeyD:"r",ArrowUp:"j",KeyW:"j",Space:"j"};
+addEventListener("keydown", e => {
+  if (!G.on || $("#lb").classList.contains("on")) return;
+  if (e.code === "Escape"){ if (G.panel) closePanel(); else endGame(); e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (G.panel){ if (e.code === "KeyE") { closePanel(); e.preventDefault(); } e.stopImmediatePropagation(); return; }
+  const k = KEYMAP[e.code];
+  if (k){ G.k[k] = true; e.preventDefault(); e.stopImmediatePropagation(); }
+  else if (e.code === "KeyE" || (e.code === "Enter" && !/BUTTON|A/.test(e.target.tagName))){ const s = near(); if (s) openStation(s); e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+addEventListener("keyup", e => { const k = KEYMAP[e.code]; if (k && G.on) G.k[k] = false; });
+$$("#gctl button").forEach(b => {
+  const k = b.dataset.k;
+  b.addEventListener("pointerdown", e => { e.preventDefault(); if (k === "e"){ const s = near(); if (s && !G.panel) openStation(s); } else G.k[k] = true; });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev => b.addEventListener(ev, () => { if (k !== "e") G.k[k] = false; }));
+});
+addEventListener("resize", () => { if (G.on) gsize(); });
+
+function gupdate(dt){
+  G.t += dt;
+  if (!G.panel){
+    const dir = (G.k.r?1:0) - (G.k.l?1:0);
+    G.vx += (dir*330 - G.vx) * Math.min(1, dt*12);
+    G.x = Math.max(60, Math.min(G.worldW-60, G.x + G.vx*dt));
+    if (dir) G.face = dir;
+    G.walk += Math.abs(G.vx)*dt*.05;
+    if (G.k.j && G.ground){ G.vy = 800; G.ground = false; blip(760,.07); }
+    const prev = G.h; G.vy -= 2000*dt; G.h += G.vy*dt; G.ground = false;
+    if (G.h <= 0){ G.h = 0; G.vy = 0; G.ground = true; }
+    for (const pl of G.plats){
+      if (G.vy <= 0 && prev >= pl.h-2 && G.h <= pl.h && Math.abs(G.x-pl.x) < pl.w/2+8){ G.h = pl.h; G.vy = 0; G.ground = true; }
+    }
+    for (const c of G.coins){
+      if (c.on && Math.abs(G.x-c.x) < 30 && Math.abs((G.h+28)-c.h) < 36){
+        c.on = false; G.got++; G.pops.push({x:c.x,h:c.h,l:c.l,a:1}); blip(1200,.08); hud();
+      }
+    }
+  }
+  G.pops.forEach(p => { p.h += 40*dt; p.a -= dt*.8; }); G.pops = G.pops.filter(p => p.a > 0);
+  const tc = G.x - G.W*.4; G.cam += (Math.max(0, Math.min(G.worldW - G.W, tc)) - G.cam) * Math.min(1, dt*6);
+  const mk = $("#gmark"); if (mk) mk.style.left = (G.x/G.worldW*100).toFixed(2) + "%";
+  if (performance.now() > G.introOff || G.visited.size) $("#gintro").style.opacity = 0;
+}
+function wrapText(txt, n){
+  const w = txt.split(" "), out = []; let l = "";
+  for (const x of w){ if ((l+" "+x).trim().length > n){ out.push(l); l = x; } else l = (l+" "+x).trim(); }
+  out.push(l); if (out.length > 2){ out.length = 2; out[1] = out[1].slice(0, n-1) + "…"; } return out;
+}
+function drawStation(s, sy, active){
+  const sx = s.x - G.cam, g = G.gnd, vis = G.visited.has(G.st.indexOf(s));
+  if (s.k === "end"){
+    gx.fillStyle = "#2a3560"; gx.fillRect(sx-4, g-230, 8, 230);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++){
+      gx.fillStyle = (r+c)%2 ? "#fff" : "#111"; gx.fillRect(sx+4+c*14, g-228+r*14 + Math.sin(G.t*4+c)*2, 14, 14);
+    }
+    drawSign(sx, g-262, s); return;
+  }
+  const big = s.k === "boss", w = big ? 320 : 230, h = big ? Math.min(G.H*.68, 520) : 200;
+  gx.fillStyle = "#0d1630"; gx.fillRect(sx-w/2, g-h, w, h);
+  gx.fillStyle = s.c; gx.fillRect(sx-w/2, g-h, w, 5);
+  const cols = big ? 6 : 3, rows = Math.floor((h-110)/46);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
+    const on = Math.sin(r*7.3+c*3.1+s.x) > -.3;
+    gx.fillStyle = on ? "rgba(255,207,74,.55)" : "rgba(120,170,255,.12)";
+    gx.fillRect(sx-w/2+18+c*((w-36)/cols), g-h+22+r*46, (w-36)/cols-14, 26);
+  }
+  const dg = active ? .9 : .35;
+  gx.fillStyle = `rgba(62,230,193,${dg})`; gx.shadowColor = "#3ee6c1"; gx.shadowBlur = active ? 30 : 8;
+  gx.fillRect(sx-24, g-86, 48, 86); gx.shadowBlur = 0;
+  gx.fillStyle = "#050814"; gx.fillRect(sx-2, g-86, 4, 86);
+  if (big){ // swinging scaffold on the tower
+    const top = g-h, L = Math.min(h*.55, 260), a = Math.sin(G.t*.9)*.2, px = sx-w/2-70+Math.sin(a)*L, py = top+Math.cos(a)*L;
+    gx.strokeStyle = "rgba(190,205,255,.6)"; gx.lineWidth = 2;
+    gx.beginPath(); gx.moveTo(sx-w/2+10, top); gx.lineTo(px-40, py); gx.moveTo(sx-w/2-30, top); gx.lineTo(px+40, py); gx.stroke();
+    gx.fillStyle = "#ffcf4a"; gx.fillRect(px-50, py, 100, 8); gx.fillStyle = "#3ee6c1"; gx.fillRect(px-12, py-30, 14, 24); gx.fillStyle = "#ff5c8a"; gx.fillRect(px-12, py-36, 14, 7);
+  }
+  drawSign(sx, g-h-(big?18:12), s);
+  if (vis){ gx.fillStyle = "#7dff8a"; gx.font = "700 22px ui-monospace,Consolas,monospace"; gx.textAlign = "center"; gx.fillText("✓", sx+w/2-16, g-h+30); }
+}
+function drawSign(sx, y, s){
+  const lines = wrapText(s.title.toUpperCase(), 24), sw = 270, sh = 26 + lines.length*17 + (s.sub?15:0);
+  gx.fillStyle = "#070c1c"; gx.fillRect(sx-sw/2, y-sh, sw, sh); gx.strokeStyle = s.c; gx.lineWidth = 2; gx.strokeRect(sx-sw/2, y-sh, sw, sh);
+  gx.textAlign = "center"; gx.fillStyle = "#e8ecff"; gx.font = "700 13px ui-monospace,Consolas,monospace";
+  lines.forEach((l,i) => gx.fillText(l, sx, y-sh+22+i*17));
+  if (s.sub){ gx.fillStyle = s.c; gx.font = "11px ui-monospace,Consolas,monospace"; gx.fillText(s.sub, sx, y-8); }
+}
+function gdraw(){
+  const W = G.W, H = G.H, g = G.gnd;
+  const gr = gx.createLinearGradient(0,0,0,H); gr.addColorStop(0,"#050814"); gr.addColorStop(.7,"#0d1436"); gr.addColorStop(1,"#1a1840");
+  gx.fillStyle = gr; gx.fillRect(0,0,W,H);
+  G.stars.forEach(s => { gx.fillStyle = `rgba(255,255,255,${.35+.35*Math.sin(G.t*2+s.p)})`; gx.fillRect(((s.x - G.cam*.05) % 1800 + 1800) % 1800 * (W/1800), s.y*g*.7, s.s, s.s); });
+  gx.beginPath(); gx.arc(W*.8, H*.16, 28, 0, 6.283); gx.fillStyle = "#fff6d2"; gx.shadowColor = "#fff6d2"; gx.shadowBlur = 36; gx.fill(); gx.shadowBlur = 0;
+  const cols = ["#0f1730","#131d3f","#192751"];
+  G.layers.forEach((arr, li) => {
+    const off = ((G.cam*(.12+li*.16)) % 3200 + 3200) % 3200;
+    for (let rep = -1; rep < 3; rep++) arr.forEach(b => {
+      const x = b.x - off + rep*3200; if (x > W || x + b.w < 0) return;
+      const bh = b.h*(.6+li*.25); gx.fillStyle = cols[li]; gx.fillRect(x, g-bh+ (2-li)*12, b.w, bh+60);
+      if (li === 2){ gx.fillStyle = "rgba(255,207,74,.4)"; for (let wy = g-bh+ (2-li)*12+10; wy < g-8; wy += 18) for (let wx = x+7; wx < x+b.w-8; wx += 16) if (Math.sin(b.s+wx*1.7+wy*.9) > .55) gx.fillRect(wx, wy, 5, 6); }
+    });
+  });
+  gx.fillStyle = "#101a3c"; gx.fillRect(0, g, W, H-g); gx.fillStyle = "#3ee6c1"; gx.fillRect(0, g, W, 3);
+  gx.fillStyle = "#1b2a5a"; for (let x = -((G.cam*1) % 80); x < W; x += 80) gx.fillRect(x, g+26, 40, 4);
+  const nr = near();
+  G.st.forEach(s => { const sx = s.x - G.cam; if (sx > -400 && sx < W+400) drawStation(s, 0, s === nr && !G.panel); });
+  G.plats.forEach(pl => { const x = pl.x - G.cam - pl.w/2; if (x > W || x+pl.w < 0) return; gx.fillStyle = "#ffcf4a"; gx.fillRect(x, g-pl.h, pl.w, 9); gx.fillStyle = "#c79a1a"; for (let i = 0; i < pl.w; i += 22) gx.fillRect(x+i, g-pl.h, 11, 9); gx.fillStyle = "rgba(190,205,255,.35)"; gx.fillRect(x+6, g-pl.h+9, 2, 14); gx.fillRect(x+pl.w-8, g-pl.h+9, 2, 14); });
+  G.coins.forEach(c => { if (!c.on) return; const x = c.x - G.cam; if (x < -30 || x > W+30) return; const sc = Math.abs(Math.cos(G.t*3+c.x)); const y = g-c.h + Math.sin(G.t*2+c.x)*4;
+    gx.fillStyle = "#ffcf4a"; gx.shadowColor = "#ffcf4a"; gx.shadowBlur = 14; gx.beginPath(); gx.moveTo(x,y-12); gx.lineTo(x+12*sc+2,y); gx.lineTo(x,y+12); gx.lineTo(x-12*sc-2,y); gx.closePath(); gx.fill(); gx.shadowBlur = 0; });
+  // player
+  const px = G.x - G.cam, py = g - G.h, f = G.face, sw = Math.sin(G.walk)*(G.ground?7:2);
+  gx.fillStyle = "rgba(0,0,0,.35)"; gx.beginPath(); gx.ellipse(px, g+3, 16 - Math.min(10, G.h*.05), 4, 0, 0, 6.283); gx.fill();
+  gx.fillStyle = "#1b2a5a"; gx.fillRect(px-8+sw*.5, py-14, 6, 14); gx.fillRect(px+2-sw*.5, py-14, 6, 14);
+  gx.fillStyle = "#3ee6c1"; gx.fillRect(px-9, py-40, 18, 28);
+  gx.fillStyle = "#ffd9b0"; gx.fillRect(px-7, py-53, 14, 13);
+  gx.fillStyle = "#ff5c8a"; gx.fillRect(px-9, py-60, 18, 8); gx.fillRect(f>0?px+2:px-14, py-56, 12, 4);
+  gx.fillStyle = "#e8ecff"; gx.fillRect(f>0?px+6:px-24, py-34+Math.sin(G.t*10)*(Math.abs(G.vx)>20?2:0), 18, 4);
+  G.pops.forEach(p => { gx.globalAlpha = Math.max(0,p.a); gx.fillStyle = "#ffcf4a"; gx.font = "700 14px ui-monospace,Consolas,monospace"; gx.textAlign = "center"; gx.fillText("+ " + p.l, p.x - G.cam, g - p.h - 20); gx.globalAlpha = 1; });
+  if (nr && !G.panel){ const t = T[lang], txt = t.gm_open, bw = 110, by = py - 92 - Math.sin(G.t*5)*3;
+    gx.fillStyle = "#050814e6"; gx.fillRect(px-bw/2, by-22, bw, 28); gx.strokeStyle = "#3ee6c1"; gx.lineWidth = 2; gx.strokeRect(px-bw/2, by-22, bw, 28);
+    gx.fillStyle = "#3ee6c1"; gx.font = "700 14px ui-monospace,Consolas,monospace"; gx.textAlign = "center"; gx.fillText(txt, px, by-3); }
+}
+function gloop(now){
+  if (!G.on) return;
+  const dt = Math.min(.033, (now - G.last)/1000); G.last = now;
+  gupdate(dt); gdraw(); requestAnimationFrame(gloop);
+}
 
 /* ---------- init ---------- */
 build(); updFx(); render(); requestAnimationFrame(frame);
