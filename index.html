@@ -158,6 +158,11 @@ h1 .g{color:var(--cyan)}
 .gbar i{position:absolute;top:-5px;width:8px;height:14px;background:var(--line);transform:translateX(-50%)}
 .gbar i.v{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 .gbar b{position:absolute;top:-8px;width:10px;height:20px;background:var(--amber);transform:translateX(-50%);box-shadow:0 0 10px var(--amber)}
+.gend{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(5,8,20,.78);text-align:center;padding:20px}
+.gend.on{display:flex;animation:lsin .4s ease}
+.gend .go{font-size:clamp(38px,8vw,96px)}
+.gend p{font:14px var(--mono);letter-spacing:.14em;color:var(--text);max-width:560px}
+.gend small{font:12px var(--mono);letter-spacing:.2em;color:var(--amber)}
 .gintro{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);font:700 14px var(--mono);letter-spacing:.18em;color:var(--text);background:#050814d0;border:2px solid var(--cyan);padding:12px 20px;text-align:center;pointer-events:none;transition:opacity .8s}
 .gctl{position:absolute;left:0;right:0;bottom:16px;display:none;gap:10px;padding:0 16px}
 .gctl .sp{flex:1}
@@ -361,6 +366,7 @@ footer{position:relative;z-index:2;text-align:center;font:12px var(--mono);color
   <canvas id="gc"></canvas>
   <div class="ghud"><div class="gl"><span id="gstage"></span><span id="gcoins"></span></div><div class="gbar" id="gbar"></div><button class="btn-s" id="glang">TR</button><button class="btn-s" id="gexit"></button></div>
   <div class="gintro" id="gintro"></div>
+  <div class="gend" id="gend"></div>
   <div class="gctl" id="gctl"><button data-k="l">◀</button><button data-k="r">▶</button><span class="sp"></span><button data-k="e">E</button><button data-k="j">⤒</button></div>
   <div class="gpanel" id="gpanel"><div class="gpin" id="gpin"></div></div>
 </div>
@@ -847,7 +853,13 @@ function startGame(){
   $("#gm").classList.add("on"); document.body.style.overflow = "hidden"; blip(880,.15);
   G.last = performance.now(); requestAnimationFrame(gloop);
 }
-function endGame(){ G.on = false; G.k = {}; closePanel(true); $("#gm").classList.remove("on"); document.body.style.overflow = ""; }
+function endGame(){ G.on = false; G.panel = false; G.k = {}; closePanel(true); $("#gend").classList.remove("on"); $("#gm").classList.remove("on"); document.body.style.overflow = ""; }
+function finishGame(){
+  const t = T[lang]; G.done = true; G.panel = true; G.k = {}; blip(1320,.25);
+  $("#gend").innerHTML = `<div class="go">${t.gm_done}</div><p>${t.gm_done_s}</p><small>${t.gm_stage} ${G.visited.size}/${G.st.length} · ◆ ${G.got}/${G.coins.length}</small>`;
+  $("#gend").classList.add("on");
+  setTimeout(() => { if (!G.on) return; endGame(); window.scrollTo({top:0,behavior:"auto"}); menuSel = 0; setMenu(0); toast("🏁", t.ach6); }, 3800);
+}
 function near(){ return G.st.find(s => Math.abs(G.x - s.x) < 120); }
 function esc(x){ return x; }
 function projHTML(i){
@@ -906,6 +918,7 @@ addEventListener("resize", () => { if (G.on) gsize(); });
 
 function gupdate(dt){
   G.t += dt;
+  if (!G.panel && !G.done && G.st.length && Math.abs(G.x - G.st[G.st.length-1].x) < 50) finishGame();
   if (!G.panel){
     const dir = (G.k.r?1:0) - (G.k.l?1:0);
     G.vx += (dir*330 - G.vx) * Math.min(1, dt*12);
