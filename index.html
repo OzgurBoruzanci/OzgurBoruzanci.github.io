@@ -120,6 +120,33 @@ h1 .g{color:var(--cyan)}
 .links a:hover{color:var(--amber);border-color:var(--amber)}
 .card.hide{display:none}
 
+/* ---------- game menu ---------- */
+.menu{width:min(540px,100%);list-style:none;margin:6px 0 0;display:flex;flex-direction:column;gap:4px;max-width:520px}
+.mi{display:flex;align-items:baseline;gap:14px;font:700 clamp(17px,2.3vw,26px) var(--mono);letter-spacing:.06em;padding:7px 16px;color:var(--mute);border-left:3px solid transparent;cursor:pointer;transition:.15s}
+.mi .cur{width:1.1ch;color:var(--amber);opacity:0}
+.mi small{font:11.5px var(--mono);letter-spacing:.14em;color:var(--mute);margin-left:auto;opacity:.8}
+.mi.sel{color:var(--text);border-left-color:var(--cyan);background:linear-gradient(90deg,rgba(62,230,193,.16),transparent);text-shadow:0 0 18px rgba(62,230,193,.5)}
+.mi.sel .cur{opacity:1;animation:blink 1s steps(2) infinite}
+.menuhint{font:11.5px var(--mono);letter-spacing:.18em;color:var(--mute);margin-top:14px;opacity:.8}
+.ls{position:fixed;inset:0;z-index:90;background:rgba(4,6,16,.98);backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;padding:70px 6vw 30px;overflow:auto}
+.ls.on{display:flex;animation:lsin .3s ease}
+@keyframes lsin{from{opacity:0;transform:scale(1.03)}}
+.ls h3{font:700 clamp(26px,4vw,46px) var(--mono);color:var(--cyan);letter-spacing:.1em;text-shadow:0 0 26px rgba(62,230,193,.4);margin-bottom:6px}
+.lshint{font:12px var(--mono);letter-spacing:.15em;color:var(--mute);margin-bottom:26px}
+.lsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;width:100%;max-width:1100px}
+.lt{position:relative;text-align:left;font-family:var(--mono);color:var(--text);background:#0c1430;border:2px solid var(--line);padding:0;cursor:pointer;overflow:hidden;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;transition:.2s}
+.lt .bgi{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5;transition:.4s}
+.lt .tx{position:relative;padding:10px 12px;background:linear-gradient(transparent,#050814ee 40%)}
+.lt .n{font-size:11px;letter-spacing:.2em;color:var(--amber)}
+.lt b{display:block;font-size:14px;line-height:1.25;margin:2px 0}
+.lt small{font-size:10.5px;color:var(--mute);letter-spacing:.1em}
+.lt:hover,.lt.sel{border-color:var(--cyan);box-shadow:0 0 28px rgba(62,230,193,.3);transform:translateY(-4px)}
+.lt:hover .bgi,.lt.sel .bgi{opacity:.85;transform:scale(1.06)}
+.lt.sel::before{content:"\25B6";position:absolute;top:8px;right:10px;color:var(--amber);z-index:2;animation:blink 1s steps(2) infinite}
+.lsx{position:absolute;top:18px;right:22px;font:700 16px var(--mono);background:#0008;border:2px solid var(--line);color:var(--text);padding:6px 14px;cursor:pointer}
+.lsx:hover{border-color:var(--pink);color:var(--pink)}
+.card.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,60%{border-color:var(--amber);box-shadow:0 0 50px rgba(255,207,74,.55)}}
 /* ---------- media ---------- */
 .gallery{margin-top:26px}
 .gallery h4{font:700 13px var(--mono);letter-spacing:.2em;color:var(--amber);margin:0 0 12px}
@@ -210,11 +237,8 @@ footer{position:relative;z-index:2;text-align:center;font:12px var(--mono);color
     <h1>ÖZGÜR<br><span class="g">BORUZANCI</span></h1>
     <div class="role"><span id="typed"></span><span class="caret"></span></div>
     <p class="lead" data-i="lead"></p>
-    <div class="cta">
-      <a class="btn" href="#boss" data-i="cta1"></a>
-      <a class="btn alt" href="#projects" data-i="cta2"></a>
-      <a class="btn" id="cvbtn" href="#" target="_blank" rel="noopener" style="display:none" data-i="cta3"></a>
-    </div>
+    <ul class="menu" id="menu"></ul>
+    <div class="menuhint" data-i="menuhint"></div>
     <div class="stats">
       <div class="stat"><b data-count="6">0</b><span data-i="st1"></span></div>
       <div class="stat"><b data-count="10">0</b><span data-i="st2"></span></div>
@@ -297,6 +321,7 @@ footer{position:relative;z-index:2;text-align:center;font:12px var(--mono);color
     <div class="cgrid reveal" id="cgrid"></div>
   </section>
 </main>
+<div class="ls" id="ls"><button class="lsx" id="lsx">ESC ✕</button><h3 data-i="ls_title"></h3><div class="lshint" data-i="ls_hint"></div><div class="lsgrid" id="lsgrid"></div></div>
 <div class="lb" id="lb"><img id="lbimg" alt=""><div class="bar"><button id="lbp">◀</button><span id="lbc"></span><button id="lbn">▶</button><button id="lbx">✕</button></div></div>
 <footer>© 2026 Özgür Boruzancı · <span data-i="foot"></span></footer>
 
@@ -316,7 +341,7 @@ const CONTACT = {
 
 const T = {
  en:{
-  g_shots:"SCREENSHOTS", g_trailers:"TRAILERS (OPEN ON STEAM)", g_hint:"click to enlarge", press:"▶ PRESS START", lead:"I build games end to end — gameplay, multiplayer, UI and the systems underneath. Unity, VR, PC and mobile; recently shipped my own co-op game on Steam.",
+  m_start:"START GAME", m_start_s:"SWINGING PIER · STEAM", m_levels:"LEVEL SELECT", m_levels_s:"PROJECTS", m_stats:"PLAYER STATS", m_stats_s:"ABOUT", m_journey:"CONTINUE", m_journey_s:"EXPERIENCE", m_cv:"LOAD CV", m_cv_s:"PDF", m_contact:"MULTIPLAYER", m_contact_s:"CONTACT", menuhint:"↑ ↓ SELECT · ENTER CONFIRM", ls_title:"SELECT LEVEL", ls_hint:"← ↑ ↓ → MOVE · ENTER PLAY · ESC BACK", g_shots:"SCREENSHOTS", g_trailers:"TRAILERS (OPEN ON STEAM)", g_hint:"click to enlarge", press:"▶ PRESS START", lead:"I build games end to end — gameplay, multiplayer, UI and the systems underneath. Unity, VR, PC and mobile; recently shipped my own co-op game on Steam.",
   cta1:"▶ PLAY: LATEST GAME", cta2:"VIEW PROJECTS", cta3:"DOWNLOAD CV",
   st1:"STUDIOS / TEAMS", st2:"LANGUAGES IN-GAME", st3:"PLAYER CO-OP", st4:"SOLO STEAM RELEASE",
   roles:["Unity Game Developer","Multiplayer & Networking","VR / Simulation Developer","Game & Software Developer"],
@@ -370,7 +395,7 @@ const T = {
   lbl:{email:"EMAIL",github:"GITHUB",linkedin:"LINKEDIN",steam:"STEAM",youtube:"YOUTUBE",discord:"DISCORD"}
  },
  tr:{
-  g_shots:"EKRAN GÖRÜNTÜLERİ", g_trailers:"FRAGMANLAR (STEAM'DE AÇILIR)", g_hint:"büyütmek için tıkla", press:"▶ BAŞLAMAK İÇİN BAS", lead:"Oyunları uçtan uca geliştiriyorum — oynanış, çok oyunculu altyapı, arayüz ve altındaki sistemler. Unity ile VR, PC ve mobil; yakın zamanda kendi co-op oyunumu Steam'de yayınladım.",
+  m_start:"OYUNU BAŞLAT", m_start_s:"SWINGING PIER · STEAM", m_levels:"BÖLÜM SEÇ", m_levels_s:"PROJELER", m_stats:"OYUNCU DURUMU", m_stats_s:"HAKKIMDA", m_journey:"DEVAM ET", m_journey_s:"DENEYİM", m_cv:"CV YÜKLE", m_cv_s:"PDF", m_contact:"ÇOK OYUNCULU", m_contact_s:"İLETİŞİM", menuhint:"↑ ↓ SEÇ · ENTER ONAYLA", ls_title:"BÖLÜM SEÇ", ls_hint:"← ↑ ↓ → GEZİN · ENTER OYNA · ESC GERİ", g_shots:"EKRAN GÖRÜNTÜLERİ", g_trailers:"FRAGMANLAR (STEAM'DE AÇILIR)", g_hint:"büyütmek için tıkla", press:"▶ BAŞLAMAK İÇİN BAS", lead:"Oyunları uçtan uca geliştiriyorum — oynanış, çok oyunculu altyapı, arayüz ve altındaki sistemler. Unity ile VR, PC ve mobil; yakın zamanda kendi co-op oyunumu Steam'de yayınladım.",
   cta1:"▶ SON OYUNU OYNA", cta2:"PROJELERİ GÖR", cta3:"CV İNDİR",
   st1:"STÜDYO / EKİP", st2:"OYUN DİLİ", st3:"OYUNCU CO-OP", st4:"SOLO STEAM ÇIKIŞI",
   roles:["Unity Oyun Geliştirici","Çok Oyunculu & Ağ Programlama","VR / Simülasyon Geliştirici","Oyun & Yazılım Geliştirici"],
@@ -467,6 +492,7 @@ let filter = "all";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- render ---------- */
+let menuSel = 0, lsSel = 0;
 function render(){
   const t = T[lang];
   document.documentElement.lang = lang;
@@ -495,7 +521,12 @@ function render(){
     `<div class="panel reveal"><div class="tag" style="margin-bottom:6px">${w}</div><h3 style="font-family:var(--mono);font-size:16px">${h}</h3><p style="margin-top:6px;font-size:14px">${d}</p></div>`).join("");
   $("#cgrid").innerHTML = Object.keys(CONTACT).map(k =>
     `<a class="btn ${k==="steam"||k==="discord"?"alt":""}" href="${k==="email"?"mailto:"+CONTACT[k]:CONTACT[k]}" target="_blank" rel="noopener">${t.lbl[k]}${k==="email"?" · "+CONTACT[k]:""}</a>`).join("");
-  const cv = $("#cvbtn"); if (CV_LINKS[lang]) { cv.href = CV_LINKS[lang]; cv.style.display = ""; } else cv.style.display = "none";
+  const items = [["m_start","m_start_s",STEAM_SP,true],["m_levels","m_levels_s","#levels"],["m_stats","m_stats_s","#about"],["m_journey","m_journey_s","#exp"]];
+  if (CV_LINKS[lang]) items.push(["m_cv","m_cv_s",CV_LINKS[lang],true]);
+  items.push(["m_contact","m_contact_s","#contact"]);
+  $("#menu").innerHTML = items.map(([a,b,h,ext],i) => `<li><a class="mi ${i===menuSel?"sel":""}" href="${h}" ${ext?'target="_blank" rel="noopener"':''} data-mi="${i}"><span class="cur">▶</span>${t[a]}<small>${t[b]}</small></a></li>`).join("");
+  $("#lsgrid").innerHTML = t.proj.map((p,i) => { const m = MEDIA[i] || {}; const bg = m.img || (m.vids && m.vids[0][0]) || "";
+    return `<button class="lt ${i===lsSel?"sel":""}" data-p="${i}"><div class="bgi" style="${bg?`background-image:url('${bg}')`:"background:linear-gradient(135deg,#16244d,#0b1230)"}"></div><div class="tx"><div class="n">LV ${String(i+1).padStart(2,"0")}</div><b>${p.t}</b><small>${p.c}</small></div></button>`; }).join("");
   observe(); startTyping();
 }
 
@@ -676,6 +707,51 @@ addEventListener("click", e => { // pop-ish: spawn a burst of bubbles at click
   for (let i=0;i<14;i++) bubbles.push({x:e.clientX*DPR, y:e.clientY*DPR, vx:(Math.random()-.5)*3*DPR, vy:(-Math.random()*2.5)*DPR, r:(3+Math.random()*8)*DPR, a:.8});
 });
 addEventListener("resize", build);
+
+/* ---------- game menu logic ---------- */
+let actx;
+function blip(f=660,d=.06){
+  if (!fx) return;
+  try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(); o.type = "square"; o.frequency.value = f;
+    g.gain.value = .03; g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d); }catch(_){}
+}
+const lsOpen = () => $("#ls").classList.contains("on");
+const menuMode = () => scrollY < innerHeight*.6 && !lsOpen() && !$("#lb").classList.contains("on");
+function setMenu(i){ const els = $$(".mi"); menuSel = (i+els.length)%els.length; els.forEach((e,k)=>e.classList.toggle("sel",k===menuSel)); blip(520+menuSel*40); }
+function setLs(i){ const els = $$(".lt"); lsSel = (i+els.length)%els.length; els.forEach((e,k)=>e.classList.toggle("sel",k===lsSel)); blip(700+lsSel*25); els[lsSel].scrollIntoView({block:"nearest"}); }
+function openLs(){ $("#ls").classList.add("on"); blip(880,.12); }
+function closeLs(){ $("#ls").classList.remove("on"); }
+function playLevel(i){
+  closeLs(); blip(990,.15);
+  filter = "all"; $$("#filters .btn-s").forEach((x,k)=>x.classList.toggle("on",k===0)); $$(".card").forEach(c=>c.classList.remove("hide"));
+  const c = $$(".card")[i]; if (!c) return;
+  c.classList.add("in");
+  setTimeout(()=>{ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); }, 120);
+}
+document.addEventListener("click", e => {
+  const m = e.target.closest(".mi");
+  if (m){ menuSel = +m.dataset.mi; blip(880,.1);
+    if (m.getAttribute("href") === "#levels"){ e.preventDefault(); openLs(); } return; }
+  const lt = e.target.closest(".lt"); if (lt){ playLevel(+lt.dataset.p); return; }
+  if (e.target.id === "lsx" || e.target.id === "ls") closeLs();
+});
+document.addEventListener("mouseover", e => { const m = e.target.closest(".mi"); if (m && +m.dataset.mi !== menuSel) setMenu(+m.dataset.mi); const l = e.target.closest(".lt"); if (l && +l.dataset.p !== lsSel) setLs(+l.dataset.p); });
+addEventListener("keydown", e => {
+  if (lsOpen()){
+    const cols = Math.max(1, Math.round($("#lsgrid").clientWidth / ($(".lt").offsetWidth + 16)));
+    const map = {ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols};
+    if (e.key in map){ e.preventDefault(); setLs(Math.max(0,Math.min($$(".lt").length-1,lsSel+map[e.key]))); }
+    else if (e.key === "Enter"){ e.preventDefault(); playLevel(lsSel); }
+    else if (e.key === "Escape") closeLs();
+    e.stopImmediatePropagation(); return;
+  }
+  if (!menuMode()) return;
+  if (e.key === "ArrowDown"){ e.preventDefault(); e.stopImmediatePropagation(); setMenu(menuSel+1); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); e.stopImmediatePropagation(); setMenu(menuSel-1); }
+  else if (e.key === "Enter" && e.target.tagName !== "BUTTON"){ e.preventDefault(); $$(".mi")[menuSel].click(); }
+}, true);
 
 /* ---------- init ---------- */
 build(); updFx(); render(); requestAnimationFrame(frame);
